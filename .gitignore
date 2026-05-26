@@ -1,0 +1,17 @@
+output/
+summary/
+sh_files/
+model_cache/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+main.py
+
+.DS_Store
+*.log
+nohup.out
