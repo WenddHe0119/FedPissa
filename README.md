@@ -26,15 +26,29 @@ cd FedPissa
 
 ## Environment
 
-The project expects a Python environment with PyTorch, Datasets, Transformers
-dependencies, PEFT dependencies, NumPy, SciPy, scikit-learn, pandas, openpyxl,
-and tqdm. CUDA is used when a GPU is selected.
-
-Example with an existing conda environment:
+Create a conda virtual environment named `code`. If Miniconda is already
+installed, skip the first three commands.
 
 ```bash
+wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh -O miniconda.sh
+bash miniconda.sh -b -p "$HOME/miniconda3"
+source "$HOME/miniconda3/etc/profile.d/conda.sh"
+
+conda create -n code python=3.10 -y
 conda activate code
-cd /path/to/FedPissa
+```
+
+Install the Python dependencies:
+
+```bash
+pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+pip install datasets evaluate accelerate scikit-learn scipy pandas openpyxl tqdm matplotlib sentencepiece protobuf
+```
+
+Then enter the project directory:
+
+```bash
+cd FedPissa
 ```
 
 ## Basic Usage
