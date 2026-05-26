@@ -7,7 +7,9 @@ adapter routing, and several server aggregation baselines.
 
 ## Repository Contents
 
-- `main_avg.py`: training entry point retained for this release.
+- `main_fed.py`: primary training entry point for federated LoRA experiments.
+  FedDPA-specific logic is removed from this file.
+- `main_avg.py`: legacy training entry point retained for compatibility.
 - `args.py`: command-line argument definitions.
 - `aggregation/`: server-side aggregation implementations.
 - `local/`: client-to-adapter mapping utilities.
@@ -41,7 +43,7 @@ cd /path/to/FedPissa
 Run a 12-client label non-IID experiment over the default GLUE task pool:
 
 ```bash
-python main_avg.py \
+python main_fed.py \
   --aggregation router_avg \
   --local_method single-lora \
   --round_warmup 5 \
@@ -57,7 +59,7 @@ Use a custom task pool by passing comma-separated task names. For example,
 `qqp,rte,mnli,qnli` with 12 clients assigns 3 clients to each task:
 
 ```bash
-python main_avg.py \
+python main_fed.py \
   --aggregation only_rank \
   --local_method single-lora \
   --round_warmup 5 \
@@ -75,8 +77,8 @@ python main_avg.py \
 Supported aggregation/local-method combinations include FedIT-style averaging
 (`router_avg` + `single-lora`), FedLEASE (`router_avg` + `fedlease`),
 FedSA-LoRA (`fedsa` + `single-lora`), FFA-LoRA (`only_B_avg` + `ffa`),
-FedDPA (`global_avg` + `feddpa`), and the rank-subspace variant
-(`only_rank` + `single-lora`).
+and the rank-subspace variant (`only_rank` + `single-lora`). `main_fed.py`
+does not expose FedDPA or `global_avg`.
 
 ## Outputs
 
