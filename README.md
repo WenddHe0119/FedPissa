@@ -5,15 +5,6 @@ with LoRA-style adapters on GLUE sequence-classification tasks. The code
 supports multi-task non-IID client partitioning, warmup training, clustered
 adapter routing, and several server aggregation baselines.
 
-## Download
-
-Clone the repository and enter the project directory:
-
-```bash
-git clone https://github.com/WenddHe0119/FedPissa.git
-cd FedPissa
-```
-
 ## Repository Contents
 
 - `main_fed.py`: legacy training entry point retained for compatibility.
@@ -26,16 +17,12 @@ cd FedPissa
 
 ## Environment
 
-Create a conda virtual environment named `code`. If Miniconda is already
+Create a conda virtual environment named `fedpissa`. If Miniconda is already
 installed, skip the first three commands.
 
 ```bash
-wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh -O miniconda.sh
-bash miniconda.sh -b -p "$HOME/miniconda3"
-source "$HOME/miniconda3/etc/profile.d/conda.sh"
-
-conda create -n code python=3.10 -y
-conda activate code
+conda create -n fedpissa python=3.10 -y
+conda activate fedpissa
 ```
 
 Install the Python dependencies:
